@@ -1,0 +1,12 @@
+// Mixin obligatorio para responsive
+@mixin respond($bp) {
+  @if $bp == "tablet" { @media (max-width: 992px) { @content; } }
+  @if $bp == "mobile" { @media (max-width: 650px) { @content; } }
+}
+
+// Mixin para rejillas (grids) dinámicas
+@mixin grid-setup($cols: 1, $gap: 30px) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}

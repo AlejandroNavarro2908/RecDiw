@@ -1,0 +1,63 @@
+// Features (3 columnas)
+.grid-3 {
+  @include grid-setup(3);
+  @include respond("tablet") { @include grid-setup(1); }
+  
+  .card {
+    &__img { background: #f3f4f6; height: 220px; border-radius: 12px; margin-bottom: 20px; }
+    h3 { margin-bottom: 12px; }
+    p { color: $gray; font-size: 0.95rem; }
+  }
+}
+
+// Testimonio
+.testimonial {
+  background-color: $bg-cream;
+  padding: 100px 0;
+  &__wrapper {
+    display: flex; align-items: center; gap: 60px;
+    @include respond("tablet") { flex-direction: column; text-align: center; }
+  }
+  img { width: 320px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  blockquote { font-size: 1.8rem; font-weight: 500; margin-bottom: 20px; }
+  cite { font-style: normal; color: $gray; font-weight: 600; }
+}
+
+// Why Us (4 columnas en 2x2)
+.grid-why {
+  @include grid-setup(2);
+  @include respond("mobile") { @include grid-setup(1); }
+  
+  .why-card {
+    border: 1px solid #eee; padding: 40px; border-radius: 16px; text-align: left;
+    .icon { font-size: 2rem; margin-bottom: 15px; }
+    h3 { margin-bottom: 10px; }
+    p { color: $gray; font-size: 0.9rem; }
+  }
+}
+
+// Seguridad
+.security {
+  background-color: $bg-security;
+  padding: 100px 0;
+  
+  .sec-card {
+    background: $white; border-radius: 20px; overflow: hidden;
+    &__top { height: 180px; display: grid; place-items: center; font-size: 3rem; }
+    &__body { padding: 30px; }
+    &--green .sec-card__top { background: $sec-green; }
+    &--dark .sec-card__top { background: $sec-dark; color: white; }
+    &--cream .sec-card__top { background: $sec-cream; }
+  }
+}
+
+// Footer
+.footer {
+  padding: 50px 0;
+  display: flex; justify-content: space-between; border-top: 1px solid #eee;
+  @include respond("mobile") { flex-direction: column; gap: 20px; text-align: center; }
+  &__links {
+    display: flex; gap: 20px;
+    a { color: $gray; text-decoration: none; font-size: 0.85rem; &:hover { color: $primary; } }
+  }
+}

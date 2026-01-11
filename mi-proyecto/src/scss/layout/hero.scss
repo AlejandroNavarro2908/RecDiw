@@ -1,0 +1,51 @@
+.hero {
+  background-color: $primary;
+  color: $white;
+  text-align: center;
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    
+    .logo { font-weight: 800; font-size: 1.3rem; }
+    .nav-links { 
+      display: flex; list-style: none; gap: 25px;
+      @include respond("tablet") { display: none; }
+      a { color: $white; text-decoration: none; font-size: 0.9rem; }
+    }
+  }
+
+  &__main {
+    padding: 60px 0 0;
+    h1 { 
+      font-size: 3.5rem; max-width: 850px; margin: 0 auto 20px; line-height: 1.1;
+      @include respond("mobile") { font-size: 2.2rem; }
+    }
+    p { max-width: 600px; margin: 0 auto 30px; opacity: 0.9; }
+  }
+
+  &__dashboard {
+    background: $white;
+    border-radius: 16px 16px 0 0;
+    padding: 10px;
+    margin-top: 40px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+  }
+}
+
+// Botones globales
+.btn-accent {
+  background-color: $accent;
+  color: $dark;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-link {
+  background: none; border: none; color: $white; cursor: pointer; font-weight: 600;
+}
